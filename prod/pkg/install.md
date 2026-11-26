@@ -98,11 +98,10 @@ uname -m
 
 `<version>`为占位符，实际操作时请替换为具体版本，建议您选择最新版本的可执行文件。
 
-进入下载文件所在目录。以下以 x86\_64 文件为例；其他架构替换第一行中的文件名：
+进入下载文件所在目录。以下以 Ruyi 0.53.0 的 x86\_64 版本为例。如果下载了其他版本或架构，请将第一行中的文件名替换为实际下载的文件名。
 
 ```bash
-mv ruyi-<latest-version>.<arch> ruyi
-# eg：mv ruyi-版本号.amd64 ruyi
+mv ruyi-0.53.0.amd64 ruyi
 
 chmod +x ./ruyi
 mkdir -p "$HOME/.local/bin"
@@ -192,7 +191,7 @@ ruyi --version
 | Ubuntu 各 LTS（如 26.04）及旧版 | 不支持 | — | 参考本文其它3种安装方式 |
 | Fedora 42 及以上 | 官方支持 | 0.52.0 | sudo dnf install ruyi |
 | openRuyi（如意 OS） | 官方支持 | 随发行版仓库发布 | sudo dnf install ruyi |
-| Arch Linux | 社区仓库（AUR、archlinuxcn） | 0.50.0 | yay -S ruyi，或启用 archlinuxcn 源后 sudo pacman -S ruyi |
+| Arch Linux | 社区仓库（AUR、archlinuxcn） | 0.50.0 | yay -S ruyi，或启用 archlinuxcn 源后 sudo pacman -Syu ruyi |
 | Gentoo Linux | RuyiSDK 提供 overlay | 随 ruyisdk-overlay 更新 | 添加 ruyisdk-overlay 后 sudo emerge --ask dev-util/ruyi |
 
 **注意：发行版渠道可能晚于上游发布新版本。安装前确认仓库提供的版本，安装后建议执行版本验证**。
