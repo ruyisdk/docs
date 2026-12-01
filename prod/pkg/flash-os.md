@@ -11,7 +11,7 @@ Ruyi 提供交互式设备安装向导，可以根据支持的设备和系统配
 
 Ruyi 目前支持如下两类安装方式：
 
-- **dd**：通过主机直接向目标存储写入镜像，以 Milk\-V Duo 的 SD 卡安装为例。
+- **dd**：通过主机直接向目标存储写入镜像，以 Milk-V Duo 的 SD 卡安装为例。
 
 - **fastboot**：通过 USB 与处于刷写模式的设备通信，以 LicheePi 4A 的 eMMC 安装为例。
 
@@ -33,7 +33,7 @@ Ruyi 目前支持如下两类安装方式：
 
 同一系列的不同型号可能使用不同镜像。不要因为名称相近，就选择其他型号或内存规格的配置。
 
-本页实例分别采用 Milk\-V Duo 64M 和 LicheePi 4A 16G RAM。其他型号应根据实际硬件和向导中的可选配置操作。
+本页实例分别采用 Milk-V Duo 64M 和 LicheePi 4A 16G RAM。其他型号应根据实际硬件和向导中的可选配置操作。
 
 ### 确认 Ruyi 当前支持的设备与镜像
 
@@ -119,7 +119,7 @@ ruyi device provision
 
 **设备**对应开发板型号；**变体**用于区分内存容量等硬件差异；**系统配置**决定本次需要的镜像组合。
 
-一个系统配置可能包含多个软件包。例如，LicheePi 4A 的 RevyOS 安装需要系统镜像和配套 U\-Boot。
+一个系统配置可能包含多个软件包。例如，LicheePi 4A 的 RevyOS 安装需要系统镜像和配套 U-Boot。
 
 版本选择针对软件包。有多个可选版本时，向导才会询问是否自定义；选择默认版本时，Ruyi 会依据当前系统配置中的包约束选择版本。
 
@@ -215,11 +215,11 @@ ruyi device provision
 
 4. Ruyi 会调用 dd 执行写入。期间保持连接，不拔出介质，也不启动其他写入程序。若出现错误，先检查原因，不要连续确认重试。
 
-### 实例：Milk\-V Duo
+### 实例：Milk-V Duo
 
-本例为 **Milk\-V Duo 64M RAM** 安装官方 Buildroot SDK 的 SD 卡镜像。
+本例为 **Milk-V Duo 64M RAM** 安装官方 Buildroot SDK 的 SD 卡镜像。
 
-准备开发板、符合镜像容量要求的 microSD 卡、读卡器和供电线。需要查看启动日志时，可另行准备与板卡匹配的串口连接设备。硬件连接和启动要求参见 [Milk\-V 官方说明](https://milkv.io/docs/duo/getting-started/boot)。
+准备开发板、符合镜像容量要求的 microSD 卡、读卡器和供电线。需要查看启动日志时，可另行准备与板卡匹配的串口连接设备。硬件连接和启动要求参见 [Milk-V 官方说明](https://milkv.io/docs/duo/getting-started/boot)。
 
 按上面的通用流程识别并卸载 SD 卡分区，然后运行向导，按名称选择：
 
@@ -248,7 +248,7 @@ sync
 
 等待命令返回，再通过主机的磁盘管理工具安全弹出介质。Ruyi 的 dd 流程不会自动完成这两步。同步和卸载后再移除介质的要求，也见[设备镜像写入说明](https://docs.revyos.dev/docs/Installation/licheepi4a/)。
 
-对于上述 Milk\-V Duo 实例：
+对于上述 Milk-V Duo 实例：
 
 1. 保持开发板断电，将 SD 卡插入板卡。
 
@@ -334,7 +334,7 @@ fastboot devices
 
 先确认核心板规格和底板硬件版本。准备主机、数据线及符合板卡要求的供电；需要观察启动过程时，可准备显示器或串口。
 
-按对应硬件版本的说明检查 eMMC 启动设置。在板卡断电状态下，按住 BOOT 键并通过指定 USB\-C 接口连接主机，使其进入刷写模式。不同硬件版本的拨码要求有差异，接线前对照 [Sipeed 官方刷写说明](https://wiki.sipeed.com/hardware/en/lichee/th1520/lpi4a/4_burn_image.html)确认。
+按对应硬件版本的说明检查 eMMC 启动设置。在板卡断电状态下，按住 BOOT 键并通过指定 USB-C 接口连接主机，使其进入刷写模式。不同硬件版本的拨码要求有差异，接线前对照 [Sipeed 官方刷写说明](https://wiki.sipeed.com/hardware/en/lichee/th1520/lpi4a/4_burn_image.html)确认。
 
 主机执行：
 
@@ -356,17 +356,17 @@ fastboot devices
 
 这里的 `16G RAM` 指内存容量。还应确认实际存储规格满足所选镜像要求。
 
-已核对的索引中，这两个软件包均包含 `0.20260504.0`，对应 RevyOS `20260504` 发布。选择这一发布时，应为两个包选择相匹配的版本，避免混用不同发布的系统镜像和 U\-Boot。
+已核对的索引中，这两个软件包均包含 `0.20260504.0`，对应 RevyOS `20260504` 发布。选择这一发布时，应为两个包选择相匹配的版本，避免混用不同发布的系统镜像和 U-Boot。
 
-如果设备原先使用较旧的 RevyOS，开始前还应核对[官方升级注意事项](https://docs.revyos.dev/docs/Installation/licheepi4a/)中的 U\-Boot 环境变量处理要求；
+如果设备原先使用较旧的 RevyOS，开始前还应核对[官方升级注意事项](https://docs.revyos.dev/docs/Installation/licheepi4a/)中的 U-Boot 环境变量处理要求；
 
 确认下载和最终操作后，按向导要求再次检查 fastboot 设备。随后 Ruyi 依次执行：
 
-1. 将配套 U\-Boot 加载到设备 RAM。
+1. 将配套 U-Boot 加载到设备 RAM。
 
 2. 重启进入该引导加载器，并短暂等待。
 
-3. 写入 U\-Boot。
+3. 写入 U-Boot。
 
 4. 写入 boot 镜像。
 

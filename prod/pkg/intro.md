@@ -7,7 +7,7 @@ sidebar_position: 1
 
 # Ruyi 包管理器简介
 
-Ruyi 包管理器（Ruyi Package Manager）是 RuyiSDK 中用于获取和管理软件包、配置 RISC\-V 开发环境的命令行工具，通过 ruyi 命令使用。
+Ruyi 包管理器（Ruyi Package Manager）是 RuyiSDK 中用于获取和管理软件包、配置 RISC-V 开发环境的命令行工具，通过 ruyi 命令使用。
 
 ## 可以完成什么任务
 
@@ -39,7 +39,7 @@ Ruyi 包管理器（Ruyi Package Manager）是 RuyiSDK 中用于获取和管理�
 
 此外，您还可以使用 Ruyi 包管理器开展如下操作：
 
-- 为 RISC\-V 设备安装系统：如需为设备安装系统，请参考[使用 ruyi 为设备安装镜像](./flash-os.md)，了解相应的准备工作和操作步骤。
+- 为 RISC-V 设备安装系统：如需为设备安装系统，请参考[使用 ruyi 为设备安装镜像](./flash-os.md)，了解相应的准备工作和操作步骤。
 
 - 更多 Ruyi 配置与维护：阅读[配置与维护](./maintenance.md)章节，了解其他配置选项和日常维护方法。
 
@@ -47,9 +47,9 @@ Ruyi 包管理器（Ruyi Package Manager）是 RuyiSDK 中用于获取和管理�
 
 安装 Ruyi 后，可通过以下方式查询当前已安装版本支持的命令和参数用法：
 
-- ruyi \-h：查看 Ruyi 顶层帮助，查看 ruyi 子命令。
+- `ruyi -h`：查看 Ruyi 顶层帮助和可用子命令。
 
-- ruyi \<subcommand\> \-h：查看具体子命令帮助，请将 \<subcommand\> 替换为ruyi 实际子命令名称。
+- `ruyi <subcommand> -h`：查看具体子命令帮助，请将 `<subcommand>` 替换为 Ruyi 实际子命令名称。
 
 命令和参数可能随版本更新，请以当前已安装版本的帮助输出为准。
 
@@ -131,10 +131,10 @@ Ruyi 本体位于 /usr/local/bin/ruyi 或其他 PATH 包含的目录下，具体
 
 | 内容 | 默认位置 |
 | --- | --- |
-| 用户配置文件 | \~/\.config/ruyi/config\.toml |
-| 用户缓存 | \~/\.cache/ruyi |
-| 用户基本数据，包括下载和解包的 Ruyi 软件包 | \~/\.local/share/ruyi |
-| 用户状态数据 | \~/\.local/state/ruyi |
+| 用户配置文件 | `~/.config/ruyi/config.toml` |
+| 用户缓存 | `~/.cache/ruyi` |
+| 用户基本数据，包括下载和解包的 Ruyi 软件包 | `~/.local/share/ruyi` |
+| 用户状态数据 | `~/.local/state/ruyi` |
 
 Ruyi 支持使用 XDG 环境变量配置这些用户目录。
 

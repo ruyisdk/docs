@@ -15,9 +15,9 @@ sidebar_position: 2
 
 安装方式应根据**运行 Ruyi 的设备架构和操作系统**进行选择。
 
-例如，在 Linux x86\_64 电脑上为 RISC\-V 开发板构建程序，应安装 x86\_64 版本的 Ruyi。
+例如，在 Linux x86_64 电脑上为 RISC-V 开发板构建程序，应安装 x86_64 版本的 Ruyi。
 
-Ruyi 提供 Linux x86\_64、aarch64 和 riscv64 的预编译程序。具体发行版支持情况见 [RuyiSDK 平台支持说明](https://ruyisdk.org/docs/Other/platform-support/)。
+Ruyi 提供 Linux x86_64、aarch64 和 riscv64 的预编译程序。具体发行版支持情况见 [RuyiSDK 平台支持说明](https://ruyisdk.org/docs/Other/platform-support/)。
 
 Windows 用户按本页的 WSL2 路线准备 Linux 环境。macOS 保留独立入口，安装说明后续补充。
 
@@ -52,7 +52,7 @@ Ruyi 提供 `local`、`on`、`off` 三种遥测模式。上游默认使用 `loca
 
 [官方下载页](https://ruyisdk.org/downloads)提供安装脚本，自动识别平台并下载稳定渠道中的预编译程序。
 
-本节适用于 Linux x86\_64、aarch64、riscv64。下列调用需要 `curl`，安装过程需要能够访问发布信息和下载地址。
+本节适用于 Linux x86_64、aarch64、riscv64。下列调用需要 `curl`，安装过程需要能够访问发布信息和下载地址。
 
 默认安装到 `/usr/local/bin/ruyi`：
 
@@ -98,7 +98,7 @@ uname -m
 
 `<version>`为占位符，实际操作时请替换为具体版本，建议您选择最新版本的可执行文件。
 
-进入下载文件所在目录。以下以 Ruyi 0.53.0 的 x86\_64 版本为例。如果下载了其他版本或架构，请将第一行中的文件名替换为实际下载的文件名。
+进入下载文件所在目录。以下以 Ruyi 0.53.0 的 x86_64 版本为例。如果下载了其他版本或架构，请将第一行中的文件名替换为实际下载的文件名。
 
 ```bash
 mv ruyi-0.53.0.amd64 ruyi
@@ -121,9 +121,9 @@ export PATH="$HOME/.local/bin:$PATH"
 
 ### 通过 Python 包管理工具安装 {#python-installation}
 
-> 适用环境：Linux，已有 Python 3\.11 或更高版本
+> 适用环境：Linux，已有 Python 3.11 或更高版本
 
-PyPI 包名为 [`ruyi`](https://pypi.org/project/ruyi/0.53.0/)。安装和运行需要 **Python 3\.11 或更高版本**。
+PyPI 包名为 [`ruyi`](https://pypi.org/project/ruyi/0.53.0/)。安装和运行需要 **Python 3.11 或更高版本**。
 
 先检查准备使用的解释器：
 
@@ -131,7 +131,7 @@ PyPI 包名为 [`ruyi`](https://pypi.org/project/ruyi/0.53.0/)。安装和运行
 python3 --version
 ```
 
-以下两种方式选择一种。RISC\-V 用户优先选择预编译二进制，避免在依赖缺少对应预编译包时额外准备编译环境。
+以下两种方式选择一种。RISC-V 用户优先选择预编译二进制，避免在依赖缺少对应预编译包时额外准备编译环境。
 
 #### 使用 pipx
 
@@ -212,11 +212,11 @@ sudo pacman -Syu ruyi
 
 这条命令同时进行系统更新。不要只刷新软件包数据库后单独安装，造成部分升级状态。
 
-AUR 和 Arch Linux CN 属于社区渠道。本次核对时均提供 0\.52\.0 系列包；可用架构应以渠道实际提供的包及依赖为准。
+AUR 和 Arch Linux CN 属于社区渠道。本次核对时均提供 0.52.0 系列包；可用架构应以渠道实际提供的包及依赖为准。
 
 #### Gentoo Linux
 
-RuyiSDK 项目提供 [ruyisdk\-overlay](https://github.com/ruyisdk/ruyisdk-overlay)。准备仓库管理工具并添加 overlay：
+RuyiSDK 项目提供 [ruyisdk-overlay](https://github.com/ruyisdk/ruyisdk-overlay)。准备仓库管理工具并添加 overlay：
 
 ```bash
 sudo emerge --ask app-eselect/eselect-repository dev-vcs/git
@@ -236,7 +236,7 @@ sudo dispatch-conf
 
 #### Debian
 
-[Debian 包跟踪页](https://tracker.debian.org/pkg/ruyi)列出了 testing、unstable 和 stable\-backports 中的包。
+[Debian 包跟踪页](https://tracker.debian.org/pkg/ruyi)列出了 testing、unstable 和 stable-backports 中的包。
 
 已经使用 testing 或 unstable 仓库的用户，可执行：
 
@@ -289,9 +289,9 @@ uname -m
 
 然后复用本页的一种 Linux 安装方式：
 
-- 需要明确安装 0\.53\.0：使用“手动安装预编译二进制”。
+- 需要明确安装 0.53.0：使用“手动安装预编译二进制”。
 
-- 已有 Python 3\.11 或更高版本：使用“通过 Python 包管理工具安装”，指定 `ruyi==0.53.0`。
+- 已有 Python 3.11 或更高版本：使用“通过 Python 包管理工具安装”，指定 `ruyi==0.53.0`。
 
 PATH 设置在 Linux 环境中完成。使用 Python 虚拟环境时，也在 Linux 终端中激活。
 
@@ -337,7 +337,7 @@ command -v ruyi
 ruyi -h
 ```
 
-应能看到命令用法和可用子命令。Ruyi 0\.53\.0 的版本查询不会触发首次遥测交互，但帮助查询可能进入首次运行流程；请先按“遥测与隐私说明”确认自己的选择。
+应能看到命令用法和可用子命令。Ruyi 0.53.0 的版本查询不会触发首次遥测交互，但帮助查询可能进入首次运行流程；请先按“遥测与隐私说明”确认自己的选择。
 
 如果无法执行，先检查：
 

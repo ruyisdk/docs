@@ -17,7 +17,7 @@ sidebar_position: 7
 | --- | --- | --- |
 | 查看全部入口 | `ruyi -h` | -h 可写为 --help |
 | 查看具体命令帮助 | `ruyi install -h` | 所有命令和命令组均支持帮助选项 |
-| 查看二级命令帮助 | `ruyi list profiles -h` | 在完整命令后添加帮助选项 |
+| 查看二级命令帮助 | `ruyi list -h` | 在子命令关键字后添加帮助选项 |
 | 查看 Ruyi 版本 | `ruyi --version` | 等价写法为 ruyi -V、ruyi version |
 | 输出便于程序处理的结果 | `ruyi --porcelain list --name-contains gnu-upstream` | 全局选项放在子命令前；仅部分命令支持此输出格式 |
 
@@ -82,7 +82,7 @@ ruyi list <filter-options> [--verbose]
 | `--category-is <category>` | 完全匹配类别：`ruyi list --category-is toolchain` |
 | `--category-contains <substring>` | 匹配类别名称片段：`ruyi list --category-contains tool` |
 | `--name-contains <substring>` | 匹配包名片段：`ruyi list --name-contains gnu-upstream` |
-| `--is-installed <value>` | 按安装状态筛选：`ruyi list --name-contains gnu-upstream --is-installed y` |
+| `--is-installed <value>` | 按安装状态筛选：`ruyi list --is-installed y` |
 | `--verbose / -v` | 显示各版本详情：`ruyi list --name-contains gnu-upstream --verbose` |
 
 查询至少需要一个筛选条件，仅运行 `ruyi list` 会提示缺少条件。名称和类别匹配**区分大小写**；多个条件必须同时满足，`--all` 不会取消其他条件。
@@ -286,7 +286,7 @@ ruyi venv -t 'gnu-upstream(==0.20260201.0)' \
 | `--name/-n <name>` | 设置显示名称，不改变目录：`ruyi venv -t 'gnu-upstream(==0.20260201.0)' --name rv-dev generic ./rv-env-named` |
 | `--extra-commands-from <package-spec>` | 加入已安装包提供的命令，可重复：`ruyi venv -t 'gnu-upstream(==0.20260201.0)' --extra-commands-from wlink generic ./rv-env-wlink` |
 
-加入用户态 RISC\-V 模拟器，需预先安装指定版本：
+加入用户态 RISC-V 模拟器，需预先安装指定版本：
 
 ```bash
 ruyi venv \
@@ -399,7 +399,7 @@ ruyi repo add local-index --local "$HOME/src/packages-index"
 | 查看当前模式 | `ruyi telemetry status` | 默认输出模式名 |
 | 查看详细说明 | `ruyi telemetry status --verbose` | --verbose 可简写为 -v |
 | 同意上传 | `ruyi telemetry consent` | 别名为 ruyi telemetry on |
-| 仅本地收集 | `ruyi telemetry local` | 不启用常规自动上传 |
+| 本地收集 | `ruyi telemetry local` | 支持显式上传；首次交互及历史上传记录也可能触发上传，见[上传边界](./maintenance.md#上传边界) |
 | 退出收集 | `ruyi telemetry optout` | 别名为 ruyi telemetry off |
 | 主动请求上传 | `ruyi telemetry upload` | 发送已收集数据，不是状态查询 |
 

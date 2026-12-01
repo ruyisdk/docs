@@ -45,11 +45,11 @@ sidebar_position: 4
 
 例如：
 
-- 在 x86\_64 主机上为 Milk\-V Duo 构建程序，需要 x86\_64 宿主工具链及符合目标系统要求的配置。
+- 在 x86_64 主机上为 Milk-V Duo 构建程序，需要 x86_64 宿主工具链及符合目标系统要求的配置。
 
 - 在 LicheePi 4A 上直接构建并运行程序，需要能在该板 riscv64 Linux 环境中执行的工具链。
 
-- 在 x86\_64 主机上运行构建出的 RISC\-V 用户态程序，可以参考 LLVM＋GNU sysroot＋QEMU 案例。
+- 在 x86_64 主机上运行构建出的 RISC-V 用户态程序，可以参考 LLVM＋GNU sysroot＋QEMU 案例。
 
 下面的基本创建示例选择 GNU 上游工具链和 `generic` profile，用于建立通用 RV64GC、LP64D 的开发环境。具体设备仍需按对应案例检查系统和运行库要求。
 
@@ -107,7 +107,7 @@ ruyi list profiles
 
 为目标系统构建程序时，编译器通常需要目标系统的头文件、库文件和链接所需的其他文件。sysroot 将这些内容组织为一个目录，供构建过程使用。
 
-例如，在 x86\_64 主机上为 RISC\-V Linux 编译程序，需要使用目标系统的开发文件，不能直接把主机的系统库当作目标库。
+例如，在 x86_64 主机上为 RISC-V Linux 编译程序，需要使用目标系统的开发文件，不能直接把主机的系统库当作目标库。
 
 选择 sysroot 时，应同时考虑：
 
@@ -138,11 +138,11 @@ rootfs 可能包含运行所需的文件，但未必包含头文件和开发库�
 
 只在构建结果需要通过模拟器执行时准备模拟器软件包。
 
-本页现有案例中的 `qemu-user-riscv-upstream` 用于运行 RISC\-V **用户态程序**。不负责启动完整开发板系统，也不提供任意设备外设的模拟。
+本页现有案例中的 `qemu-user-riscv-upstream` 用于运行 RISC-V **用户态程序**。不负责启动完整开发板系统，也不提供任意设备外设的模拟。
 
 如果只是构建，或准备把产物放到真实目标设备上运行，可以不为这个环境配置模拟器。
 
-模拟器包也需要匹配开发主机。当前核对的 `qemu-user-riscv-upstream` 版本只提供 x86\_64 宿主产物。
+模拟器包也需要匹配开发主机。当前核对的 `qemu-user-riscv-upstream` 版本只提供 x86_64 宿主产物。
 
 ## 获取所需软件包
 
@@ -299,7 +299,7 @@ riscv64-unknown-linux-gnu-gcc -print-sysroot
 
 - 基本示例的 sysroot 路径位于该环境中。
 
-使用其他工具链时，请换成对应的编译器名称。例如 Milk\-V Duo musl 工具链使用 `riscv64-unknown-linux-musl-gcc`。
+使用其他工具链时，请换成对应的编译器名称。例如 Milk-V Duo musl 工具链使用 `riscv64-unknown-linux-musl-gcc`。
 
 激活不会自动替项目选择正确的编译器。项目仍需通过编译器名称、构建参数或构建配置文件使用当前环境。
 
@@ -349,7 +349,7 @@ ruyi-deactivate
 
 当索引提供所需源码资源时，按[管理软件包](./manage.md)的 `extract` 流程获取。
 
-例如，CoreMark 案例使用 `coremark`，Milk\-V Duo 示例使用 `milkv-duo-examples`。
+例如，CoreMark 案例使用 `coremark`，Milk-V Duo 示例使用 `milkv-duo-examples`。
 
 获取前先选择源码存放位置；提取完成后，按输出进入实际生成的目录。默认目录名包含包名和版本，`extract` 不会自动改变当前 shell 的工作目录。
 
@@ -361,7 +361,7 @@ ruyi-deactivate
 
 现有 CMake／Meson 案例分别使用：
 
-- zlib\-ng 的发布压缩包。
+- zlib-ng 的发布压缩包。
 
 - Taisei 的 Git 仓库及子模块。
 
@@ -393,7 +393,7 @@ ruyi-deactivate
 file ./coremark.exe
 ```
 
-应能识别为案例预期的 RISC\-V 程序。
+应能识别为案例预期的 RISC-V 程序。
 
 对于本章案例中的 riscv64 Linux 程序，检查输出中是否包含以下信息：
 
@@ -401,13 +401,13 @@ file ./coremark.exe
 
 - `64-bit`：表示这是 64 位程序。
 
-- `RISC-V`：表示程序面向 RISC\-V 架构；部分版本的输出显示为 `UCB RISC-V`。
+- `RISC-V`：表示程序面向 RISC-V 架构；部分版本的输出显示为 `UCB RISC-V`。
 
 - `executable` 或 `pie executable`：表示文件为可执行程序。
 
 `coremark.exe` 是该项目使用的产物名称，`.exe` 后缀不代表它是 Windows 程序，应以 `file` 检查到的实际格式为准。
 
-> 如果目标是 RISC\-V，但输出显示为 `x86-64` 或其他架构，请检查构建时是否使用了预期的编译器和构建配置。
+> 如果目标是 RISC-V，但输出显示为 `x86-64` 或其他架构，请检查构建时是否使用了预期的编译器和构建配置。
 
 架构检查通过后，还要根据运行方式确认指令集、ABI、动态加载器和库是否匹配。
 
@@ -415,7 +415,7 @@ file ./coremark.exe
 
 ### 在 QEMU 用户态模拟器中运行
 
-需要在开发主机上运行 RISC\-V 用户态程序时，可以配置 QEMU 用户态模拟环境，并按照项目需求执行构建和运行流程。
+需要在开发主机上运行 RISC-V 用户态程序时，可以配置 QEMU 用户态模拟环境，并按照项目需求执行构建和运行流程。
 
 创建包含 QEMU 的开发环境后，在对应环境中运行编译生成的程序：
 
@@ -429,7 +429,7 @@ Ruyi 会使用环境中选择的 QEMU，并传入相应 profile 和 sysroot 配�
 
 ### 将产物拷贝到目标设备运行
 
-为 Milk\-V Duo 构建并运行 CoreMark（链接待补充）案例采用以下流程：
+为 Milk-V Duo 构建并运行 CoreMark（链接待补充）案例采用以下流程：
 
 主机完成构建 → 检查产物 → 使用文件传输工具拷贝 → 登录设备 → 在接收目录运行。
 
