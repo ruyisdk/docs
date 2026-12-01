@@ -1,0 +1,8 @@
+{
+  "label": "RuyiSDK VS Code 插件",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "了解插件功能与界面入口，完成安装和配置，按功能查询操作，并通过分步教程完成一次 RISC-V 应用构建。"
+  }
+}
