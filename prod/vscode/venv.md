@@ -8,7 +8,7 @@ description: 使用 RuyiSDK VS Code 插件创建、激活、停用与删除 RISC
 
 # 管理虚拟环境
 
-Ruyi 虚拟环境 `venv` 将 `Profile`、交叉工具链、模拟器、`Sysroot` 及 CMake / Meson 配置封装在项目独立目录，无需修改全局环境变量即可切换芯片与工具链。通过 **`RuyiSDK 虚拟环境`** 视图或命令面板可创建、检测与停用。
+Ruyi 虚拟环境 `venv` 将 `Profile`、交叉工具链、模拟器、`Sysroot` 及 CMake / Meson 配置封装在项目独立目录，无需修改全局环境变量即可切换芯片与工具链。通过 **`RuyiSDK 虚拟环境`** 视图可创建、检测、激活、停用与删除。
 
 ## 创建虚拟环境
 
@@ -32,7 +32,7 @@ Ruyi 虚拟环境 `venv` 将 `Profile`、交叉工具链、模拟器、`Sysroot`
 ruyi venv -t gnu-upstream -e qemu-user-riscv-upstream --with-sysroot generic ./.ruyi-venv
 ```
 
-## 激活、验证与停用
+## 激活、验证、停用与删除
 
 - **激活**：点击侧边栏环境右侧对勾，状态栏标记为 **`.ruyi-venv`** 并向 **`Ruyi Venv Terminal`** 发送 `source "<环境路径>/bin/ruyi-activate"` 注入 `PATH` 与 `RUYI_VENV`，供[构建工程](./build.md)自动加载；此前已打开的普通终端需改用 **`Ruyi Venv Terminal`** 或手动 `source`。
 - **验证与手动构建**：在 **`Ruyi Venv Terminal`** 中核验工具路径后，**手动运行 `cmake` 或 `meson` 仍须显式传入交叉配置文件**：
@@ -44,6 +44,7 @@ meson setup build-meson --cross-file="$RUYI_VENV/meson-cross.ini" && meson compi
 ```
 
 - **停用**：点击状态栏 **`.ruyi-venv`**、侧边栏叉号图标，或执行 **`RuyiSDK: 停用虚拟环境`** 即可停用；关闭 **`Ruyi Venv Terminal`** 也会自动停用。
+- **删除**：已激活环境须先停用；悬停侧边栏环境行，点击右侧垃圾桶图标 **`删除虚拟环境`** 并确认 **`删除`**，即移除该环境目录且不影响全局已安装包。终端执行 `rm -rf "<环境路径>"` 后可运行 **`RuyiSDK: 检测虚拟环境`** 刷新。
 
 ![虚拟环境状态与目录结构](./assets/screenshots/card-07-venv-lifecycle-and-tree.png)
 
