@@ -12,4 +12,4 @@ IDE 提功了丰富的功能，初次使用时可参考 [Eclipse 官方文档](h
 
 - [基于 QEMU 的 RISC\-V Hello 开发示例](https://lcnb7l857vsj.feishu.cn/wiki/DPOswma9TixJIuksUSMcMWGGnYk?fromScene=spaceOverview)：（无需实体开发板，适合初次体验 RuyiSDK Eclipse 插件。）
 
-- [Lichee Pi 4A 上的 RISC\-V Hello ](https://lcnb7l857vsj.feishu.cn/wiki/LokhwtvkMi9Hy9k9Vo7cn4Vfnmh?fromScene=spaceOverview)[开发示例](https://lcnb7l857vsj.feishu.cn/wiki/LokhwtvkMi9Hy9k9Vo7cn4Vfnmh?fromScene=spaceOverview)：（介绍面向 Lichee Pi 4A 开发板的项目配置与运行流程。）
+- [Lichee Pi 4A 上的 RISC-V Hello](https://lcnb7l857vsj.feishu.cn/wiki/LokhwtvkMi9Hy9k9Vo7cn4Vfnmh?fromScene=spaceOverview)[开发示例](https://lcnb7l857vsj.feishu.cn/wiki/LokhwtvkMi9Hy9k9Vo7cn4Vfnmh?fromScene=spaceOverview)：（介绍面向 Lichee Pi 4A 开发板的项目配置与运行流程。）

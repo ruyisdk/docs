@@ -24,7 +24,6 @@ RuyiSDK Eclipse 插件是面向 RISC\-V 开发的 Eclipse 扩展工具。它将 
 |Window|打开终端、控制台等视图，也可重置窗口布局。|
 |Help|查看帮助文档、欢迎页和 IDE 版本信息|
 
-
 # 插件功能总览
 
 ## 1、Ruyi 环境检测与安装
@@ -35,9 +34,7 @@ RuyiSDK Eclipse 插件是面向 RISC\-V 开发的 Eclipse 扩展工具。它将 
 
 <img width="503" height="72" alt="image 2" src="https://github.com/user-attachments/assets/3534e725-4c2e-4893-b0e9-60fe98d1cd28" />
 
-
 <img width="509" height="401" alt="bc357e8f23a739c68d5f5247979d260e" src="https://github.com/user-attachments/assets/ae0da0e5-c05a-4741-89fa-329044390b7a" />
-
 
 ## 2、软件包浏览与管理
 
@@ -45,20 +42,14 @@ RuyiSDK Eclipse 插件是面向 RISC\-V 开发的 Eclipse 扩展工具。它将 
 
 <img width="509" height="233" alt="image 1" src="https://github.com/user-attachments/assets/5fe8aeb4-347f-46ba-a8de-fb159a709274" />
 
-
 ## 3、虚拟环境管理
 
 展开顶部菜单栏的 "RuyiSDK"，单击 "Views"\-"Venv" 可以查看、创建和应用虚拟环境，并管理 Prpfile 、工具链及 QEMU 相关配置。
 
 <img width="509" height="405" alt="fecd667d72094341382e7c4e5da105fd" src="https://github.com/user-attachments/assets/c3cddae2-b493-48ad-9aea-7d9a02cd9943" />
 
-
 ## 4、项目创建与配置
 
 展开顶部菜单栏 "File"，单击 "New"\-"C/C\+\+ Project"即可创建项目，右键创建好的项目 "RuyiSDK"\-"New venv\.\.\."/"Apply venv\.\.\."，可以为项目配置对应的虚拟环境、工具链和 sysroot 。
 
 <img width="317" height="563" alt="image" src="https://github.com/user-attachments/assets/8a19f2c3-20a9-4747-89d5-08e9982c9bcd" />
-
-
-
-
