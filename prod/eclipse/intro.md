@@ -1,3 +1,9 @@
+---
+title: 概览
+sidebar_position: 1
+---
+
+
 # 概览
 
 RuyiSDK Eclipse 插件是面向 RISC\-V 开发的 Eclipse 扩展工具。它将 RuyiSDK 环境管理能力集成到 Eclipse 中，支持 RISC\-V 工程创建、工具链与 sysroot 配置、Ruyi 虚拟环境管理，以及项目的构建、运行和调试，帮助开发者在统一的 IDE 中完成 RISC\-V 应用开发。
