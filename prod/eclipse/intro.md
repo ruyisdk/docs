@@ -12,17 +12,17 @@ RuyiSDK Eclipse 插件是面向 RISC\-V 开发的 Eclipse 扩展工具。它将 
 
 <img width="1118" height="610" alt="eeefe87dc63c6179601d0a42f37bf0c8" src="https://github.com/user-attachments/assets/ae50552e-8e12-4f63-ad2b-1694d40df728" />
 
-|菜单栏|功能说明|
+| 菜单栏 | 功能说明 |
 | :--- | :--- |
-|File|新建项目、文件，导入或导出内容，以及切换工作空间、退出 IDE 。|
-|Edit|复制、粘贴、撤销等基础编辑操作。|
-|Source|代码格式化、注释、跳转和重构相关操作。|
-|Refactor|重命名、移动等代码重构功能。|
-|Navigate|查找资源、跳转到定义、查看历史记录。|
-|Project|项目构建、清理和编译设计。|
-|RuyiSDK|Ruyi 专属功能入口，可用于安装 Ruyi、管理虚拟环境和配置工具链。|
-|Window|打开终端、控制台等视图，也可重置窗口布局。|
-|Help|查看帮助文档、欢迎页和 IDE 版本信息|
+| File  |新建项目、文件，导入或导出内容，以及切换工作空间、退出 IDE 。 |
+| Edit | 复制、粘贴、撤销等基础编辑操作。 |
+| Source | 代码格式化、注释、跳转和重构相关操作。 |
+| Refactor | 重命名、移动等代码重构功能。 |
+| Navigate | 查找资源、跳转到定义、查看历史记录。 |
+| Project | 项目构建、清理和编译设计。 |
+| RuyiSDK | Ruyi 专属功能入口，可用于安装 Ruyi、管理虚拟环境和配置工具链。 |
+| Window | 打开终端、控制台等视图，也可重置窗口布局。 |
+| Help | 查看帮助文档、欢迎页和 IDE 版本信息。 |
 
 # 插件功能总览
 
