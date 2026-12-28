@@ -1,0 +1,31 @@
+---
+sidebar_position: 8
+---
+
+import Launch from './snippets/_launch.mdx';
+
+# 使用 GDB 远程调试
+
+在 Ubuntu 的**本地源码窗口**中按 `F5`，IDE 会先构建并上传程序，再通过 SSH 在开发板上启动 `gdbserver`。电脑上的 GDB 从本地 `coremark.exe` 中读取调试符号，通过标准输入输出与开发板上的 `gdbserver` 通信，无需另开调试端口。
+
+## 启动前检查
+
+1. 确认状态栏显示 **开发板：Banana Pi BPI-SM10**。若显示 **选择开发板**，先选择该板型以启用 CDT GDB Debug Adapter。如果看不到选择器，请[检查工作区信任设置](/docs/VSCodium-IDE/build#选择开发板)。
+2. 确认板上已安装 `gdbserver`，且[运行任务](/docs/VSCodium-IDE/execution)能正常执行。等待上一次运行结束后再调试。
+3. 在项目根目录下创建 `.vscode/launch.json`，复制下面的 JSON。将 SSH 登录地址和远程程序路径替换为 `tasks.json` 中使用的值并保存。已有其他调试配置时，只需将调试项加入 `configurations` 数组。
+
+<Launch />
+
+`preLaunchTask` 必须与 `tasks.json` 中的部署任务名称完全一致。本例中，**CoreMark: 部署到开发板** 依赖 **CoreMark: 构建**。不要改为 **CoreMark: 在 K3 上运行**，因为 `gdbserver` 会启动要调试的程序。若构建或上传失败，请先修复错误，不要选择继续调试旧程序。
+
+使用默认的 `preLaunchTask` 时，请关闭 SFTPresso 的 `watcher.autoUpload`，避免重复上传。如果希望[由 SFTPresso 自动上传](/docs/VSCodium-IDE/deployment)，请删除 `preLaunchTask` 这一行。此时 `F5` 只启动调试。每次修改后先按 `Ctrl+Shift+B`，确认构建成功并等待上传完成，再按 `F5`。
+
+## 设置断点并查看迭代次数
+
+1. 打开 `core_main.c`，找到两处 `iterate(&results[0]);`。点击**第二处**左侧的行号边栏设置断点。第一处用于估算迭代次数，指定次数后会跳过它。
+2. 在 **运行和调试** 中选择 **在 K3 上调试 CoreMark**，按 `F5`。程序应停在断点处。
+3. 在 **监视** 中添加 `results[0].iterations`，应看到 `200000`。这是本次调试传给板上程序的迭代次数。
+
+   [![CoreMark 在第 229 行暂停，监视面板显示 results[0].iterations 的值为 200000](./image/debug-zh-cn.webp)](./image/debug-zh-cn.webp)
+
+4. 按 `F10` 单步跳过。这个调用要跑完整个测试，可能需要十几秒。我们在 CoreMark 1.0.1 上从第 229 行停到了第 231 行。再次按 `F5` 继续，调试控制台应显示 `Correct operation validated.` 和程序正常退出的消息。

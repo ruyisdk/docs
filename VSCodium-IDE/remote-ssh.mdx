@@ -1,0 +1,21 @@
+---
+sidebar_position: 9
+---
+
+# 使用 Remote SSH 远程开发
+
+如果源码已经在开发板上，可以用 **Open Remote - SSH** 直接打开板上的目录。保存文件时，改动会写到开发板上，不需要通过 SFTP 再上传一次。
+
+## 连接开发板
+
+1. 在电脑终端执行 `ssh bianbu@192.0.2.10`，将用户名和地址换成自己的值。首次连接时核对主机密钥指纹。确认登录成功后，输入 `exit` 返回电脑。
+2. 在 IDE 中按 `Ctrl+Shift+P`，搜索 **Connect to Host...**，选择 **Open Remote - SSH** 提供的命令，输入相同的 SSH 登录地址。
+3. 等待远程服务安装完成。新窗口的状态栏显示 **SSH** 和主机名后，选择 **文件 → 打开文件夹**，打开板上的项目目录。
+
+如果开发板无法下载远程服务，而电脑可以访问下载地址，请在电脑上的 IDE 用户设置中将 `remote.SSH.localServerDownload` 设为 `always` 并重新连接。扩展会先在电脑上下载，再通过 SSH 传给开发板。
+
+## 确认终端在哪台机器上运行
+
+在远程窗口中选择 **终端 → 新建终端**，执行 `uname -m`。K3 应输出 `riscv64`。如果已经[部署了 CoreMark](/docs/VSCodium-IDE/deployment)，可以在这个终端执行 `~/coremark/coremark.exe`。
+
+本指南中的[交叉编译](/docs/VSCodium-IDE/build)和 [GDB 远程调试](/docs/VSCodium-IDE/debugging)使用电脑上的工具链。执行这些步骤时，请切换回 Ubuntu 的本地项目窗口。

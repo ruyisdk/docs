@@ -1,0 +1,45 @@
+---
+sidebar_position: 3
+---
+
+# 交叉编译 CoreMark
+
+在[安装 RuyiSDK IDE](/docs/VSCodium-IDE/installation) 的 Ubuntu 电脑上准备 GNU Make 和 `file`。这一步不需要连接开发板。
+
+## 准备工具链和源码
+
+在 **Ubuntu 的 IDE 终端**中创建一个空目录。`gnu-ruyisdk` 工具链提供面向 RISC-V Linux 的 GCC 交叉编译器和支持 RISC-V 的 GDB。如果已经安装了这套工具链，可跳过 `ruyi install`。
+
+```bash
+mkdir -p ~/k3-demo
+cd ~/k3-demo
+ruyi install toolchain/gnu-ruyisdk
+ruyi venv -t gnu-ruyisdk generic venv
+ruyi extract source/coremark
+```
+
+`venv` 存放工具链入口和目标系统的头文件、库文件。它与源码目录 `coremark-1.0.1` 同级。如果提取到的版本不同，以下步骤以实际目录名为准。
+
+## 选择开发板
+
+1. 选择 **文件 → 打开文件夹**，打开 `~/k3-demo/coremark-1.0.1`，不要打开上一级目录。
+2. 如果状态栏显示 **受限模式**，开发板选择器不会出现。确认项目来源可信后，点击窗口顶部提示栏中的 **管理**，在 **工作区信任** 页面选择 **信任**。
+3. 点击状态栏的 **选择开发板**，在 **工作区开发板** 中输入 `BPI-SM10`，选择 **Banana Pi BPI-SM10**（SpacemiT K3）。
+
+   [![工作区开发板选择器中高亮显示的 Banana Pi BPI-SM10（SpacemiT K3）](./image/board-zh-cn.webp)](./image/board-zh-cn.webp)
+
+状态栏应显示 **开发板：Banana Pi BPI-SM10**。此时工作区已启用 SFTPresso 和 CDT GDB Debug Adapter。
+
+## 构建并检查目标架构
+
+新建终端，在包含 `Makefile` 的源码目录中执行：
+
+```bash
+make PORT_DIR=linux64 \
+  CC="$PWD/../venv/bin/riscv64-ruyisdk-linux-gnu-gcc" \
+  PORT_CFLAGS="-O2 -g -static" \
+  compile
+file coremark.exe
+```
+
+`compile` 只构建，不在电脑上运行。`-g` 保留调试信息，`-static` 让示例不依赖板上的动态库版本。虽然文件名以 `.exe` 结尾，`file` 的输出应包含 `ELF 64-bit` 和 `RISC-V`。如果显示 `x86-64`，请检查 `CC`，执行 `make PORT_DIR=linux64 clean` 后重新构建。

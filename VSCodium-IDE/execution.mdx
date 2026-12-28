@@ -1,0 +1,40 @@
+---
+sidebar_position: 7
+---
+
+# 一键构建、部署与运行
+
+在 Ubuntu 本地窗口中执行 **CoreMark: 在 K3 上运行**，IDE 会依次构建、上传并在板上运行程序。你可以直接在集成终端中查看结果，无需手动打开 SSH 会话。
+
+## 设置目标开发板
+
+先[配置构建任务](/docs/VSCodium-IDE/tasks)，并按[检查 SSH 连接](/docs/VSCodium-IDE/deployment)中的步骤核对主机密钥、创建板上目录。如果仍在板上终端中，输入 `exit` 返回 Ubuntu。
+
+任务调用电脑上的 OpenSSH `scp` 和 `ssh`，不会读取 SFTPresso 的 `sftp.json`。如果上一节启用了自动上传，请先将 `sftp.json` 中的 `watcher.autoUpload` 设为 `false` 并保存，避免重复上传。
+
+在 `.vscode/tasks.json` 中替换以下两项的**所有**匹配：
+
+| 示例值 | 替换为 |
+| --- | --- |
+| `bianbu@192.0.2.10` | 你的 SSH 登录地址 |
+| `/home/bianbu/coremark/coremark.exe` | 板上可执行文件的绝对路径，包含文件名 |
+
+在 Ubuntu 终端中用自己的地址和目录验证非交互式登录：
+
+```bash
+ssh -o BatchMode=yes bianbu@192.0.2.10 'test -w /home/bianbu/coremark && uname -m'
+```
+
+应直接看到 `riscv64`。如果未输出结果，请检查目录和写权限。若提示 `Permission denied`，请先用 SSH 密钥或 `ssh-agent` 配置登录。任务不会等待你输入密码。
+
+## 运行任务
+
+1. 保存修改。按 `Ctrl+Shift+P`，搜索**运行任务**，再选择 **CoreMark: 在 K3 上运行**。
+2. `dependsOn` 会先运行 **CoreMark: 构建**，成功后由 **CoreMark: 部署到开发板** 用 `scp` 上传 `coremark.exe`。如果构建失败，任务会停止，不会上传或运行旧程序。
+3. 上传成功后，IDE 通过 SSH 在板上运行 200000 次迭代。终端显示 `Correct operation validated.` 表示校验通过。每秒迭代次数因设备和负载而异。
+
+[![集成终端中的 CoreMark 校验值与 Correct operation validated.](./image/run-shared.webp)](./image/run-shared.webp)
+
+如果只想上传，选择 **CoreMark: 部署到开发板**。如果板上已有的文件没有执行权限，请按[手动部署](/docs/VSCodium-IDE/deployment)中的步骤执行 `chmod +x`。
+
+下一步可以用同一个部署任务[启动远程调试](/docs/VSCodium-IDE/debugging)。

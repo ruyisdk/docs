@@ -1,0 +1,30 @@
+---
+sidebar_position: 5
+---
+
+import Tasks from './snippets/_tasks.mdx';
+
+# 配置构建任务
+
+按 `Ctrl+Shift+B` 即可在 Ubuntu 电脑上执行[交叉编译 CoreMark](/docs/VSCodium-IDE/build) 时用过的 `make` 命令。构建任务直接使用项目自带的 `Makefile`，不需要安装 Bear 或连接开发板。
+
+## 创建构建任务
+
+1. 在本地窗口打开 `coremark-1.0.1`，确认资源管理器顶层能看到 `Makefile` 和 `core_main.c`。Ruyi 虚拟环境应位于 `../venv`。
+2. 在项目根目录下创建 `.vscode/tasks.json`，将下面的 JSON 复制到文件中并保存。如果文件已存在，请将三个任务合并到 `tasks` 数组中，保留其他任务和设置。
+
+<Tasks />
+
+如果合并已有的 `tasks.json`，请保留示例中的 `options` 和 `problemMatcher`，并确保只有一个默认构建任务。使用远程任务前，先按[一键构建、部署与运行](/docs/VSCodium-IDE/execution)替换示例地址和路径。
+
+## 用快捷键构建
+
+保存源码，按 `Ctrl+Shift+B`。如果 IDE 提示选择任务，选择 **CoreMark: 构建**。终端会显示编译命令。每次构建都会重新编译程序，成功后在项目根目录生成 `coremark.exe`。
+
+## 查看编译错误
+
+按 `Ctrl+Shift+M` 打开**问题**面板。示例中的 `problemMatcher` 将 GCC 输出转换为可点击的文件位置。图中是我们在 `core_state.c` 末尾临时加入 `#error test_build_failure` 后得到的结果。点击该条目会跳到出错行。如果你也做了这个测试，请删除这行代码并重新构建。
+
+[![问题面板中的 GCC 错误指向 core_state.c 第 279 行第 2 列](./image/problems-zh-cn.webp)](./image/problems-zh-cn.webp)
+
+如果构建成功，但面板中仍有来自 `clang` 的头文件或类型错误，请参考[配置 clangd](/docs/VSCodium-IDE/clangd)。
