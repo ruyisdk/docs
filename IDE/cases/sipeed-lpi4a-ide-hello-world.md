@@ -1,4 +1,4 @@
-# Sipeed Lichee Pi 4A: 在 RuyiSDK IDE 中构建并调试 Hello World 项目
+# Sipeed Lichee Pi 4A: 在 RuyiSDK Eclipse IDE 中构建并调试 Hello World 项目
 
 ## 测试环境
 
