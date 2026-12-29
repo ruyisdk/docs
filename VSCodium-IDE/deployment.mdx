@@ -1,0 +1,77 @@
+---
+sidebar_position: 6
+---
+
+# 通过 SFTP 部署并运行
+
+在 Ubuntu 本地窗口按 `Ctrl+Shift+B` 构建，SFTPresso 会在 `coremark.exe` 生成或更新时自动上传。先[选择 BPI-SM10 开发板](/docs/VSCodium-IDE/build)以启用 SFTPresso，再[配置构建任务](/docs/VSCodium-IDE/tasks)。
+
+Ubuntu 电脑需要 OpenSSH 客户端。开发板运行 64 位 RISC-V Linux，需要启用 SSH 和 SFTP。后续远程调试还需要 `gdbserver`。下文以 `bianbu@192.0.2.10` 为例，请将用户名、地址、主目录和密钥路径换成自己的值。
+
+## 检查 SSH 连接
+
+先在 Ubuntu 终端确认能用 SSH 密钥登录，并在板上创建目标目录。首次连接时，请核对主机密钥指纹。
+
+```bash
+ssh bianbu@192.0.2.10 'uname -m; command -v gdbserver; mkdir -p ~/coremark'
+```
+
+## 自动上传可执行文件
+
+确认输出包含 `riscv64` 和 `gdbserver` 的路径。按 `Ctrl+Shift+P`，执行 **SFTP: Config**，在工作区的 `.vscode/sftp.json` 中填写连接信息：
+
+```json
+{
+  "name": "K3 开发板",
+  "protocol": "sftp",
+  "host": "192.0.2.10",
+  "port": 22,
+  "username": "bianbu",
+  "privateKeyPath": "/home/alice/.ssh/id_ed25519",
+  "remotePath": "/home/bianbu/coremark",
+  "uploadOnSave": false,
+  "watcher": {
+    "files": "coremark.exe",
+    "autoUpload": true,
+    "autoDelete": false
+  }
+}
+```
+
+`privateKeyPath` 是电脑上的密钥文件路径，`remotePath` 是板上的目录。不要把私钥内容或密码写进项目。
+
+保持 `uploadOnSave` 为 `false`，这样保存源码不会上传源码。`watcher.files` 只监视工作区根目录的 `coremark.exe`。删除本地程序不会删除板上的副本。
+
+1. 保存 `.vscode/sftp.json`，按 `Ctrl+Shift+B` 重新构建。已有的文件需要再次生成或修改才会触发上传。
+2. 选择 **查看 → 输出**，在下拉列表中选择 **SFTPresso**。一次构建可能触发多次传输。确认构建成功，并等待最后一条 `coremark.exe` 的 `local ➞ remote` 记录出现、传输结束后再运行程序。
+
+如果只想手动上传，将 `watcher.autoUpload` 设为 `false`，在资源管理器中右键点击 `coremark.exe`，选择 **Upload File**。
+
+[![右键点击 coremark.exe，在菜单中选择 Upload File](./image/upload-zh-cn.webp)](./image/upload-zh-cn.webp)
+
+## 在开发板上运行 CoreMark
+
+上传完成后，从 Ubuntu 终端登录开发板：
+
+```bash
+ssh bianbu@192.0.2.10
+```
+
+切换到**开发板的终端**后，给程序添加执行权限，依次运行性能测试和校验测试：
+
+```bash
+cd ~/coremark
+chmod +x coremark.exe
+./coremark.exe 0 0 0x66 0 7 1 2000
+./coremark.exe 0x3415 0x3415 0x66 200000 7 1 2000
+```
+
+## 检查校验结果
+
+第一次使用性能测试参数，迭代次数设为 `0`，由程序自动确定。第二次使用校验参数，指定 200000 次迭代。两次都应看到 `Correct operation validated.`。如果提示运行不足 10 秒，请增大第四个参数后重试。
+
+我们在 K3 上用 `taskset -c 2` 将性能测试固定在 CPU 2，200000 次迭代用时 16.126 秒，约为每秒 12402 次。这个数值仅供参考，核的选择、频率和编译选项都会影响结果。**请在调试器之外计时**，否则断点处的等待也会计入运行时间。
+
+## 切换到运行和调试任务
+
+输入 `exit` 返回 Ubuntu。使用[一键运行](/docs/VSCodium-IDE/execution)或默认的 [F5 调试配置](/docs/VSCodium-IDE/debugging)前，先将 `watcher.autoUpload` 改为 `false` 并保存。两者都会调用 `scp` 并等待上传完成，不会等待 SFTPresso 的后台传输。只用一种上传方式，避免同时写入板上的同一个文件。

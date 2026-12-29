@@ -1,0 +1,29 @@
+---
+sidebar_position: 2
+---
+
+# 安装与首次启动
+
+## 支持的平台与下载方式
+
+在 [RuyiSDK IDE 版本发布页](https://github.com/ruyisdk/ruyisdk-ide/releases)，根据**运行 IDE 的电脑**选择安装包。本文的开发板是 RISC-V 架构，但 Ubuntu 电脑使用的是 `linux-x64` 包。
+
+| 操作系统 | 架构 | 安装包 |
+| --- | --- | --- |
+| Linux | x64、Arm64、RISC-V 64 | `.tar.gz` |
+| Windows | x64、Arm64 | `.zip` |
+| macOS | Apple 芯片（Arm64） | `.dmg` |
+
+在 Ubuntu 上，下载压缩包及对应的 `.sha256` 文件，将两者放在同一空目录中。在该目录打开终端，校验通过后解压并启动：
+
+```bash
+sha256sum -c *.tar.gz.sha256
+tar -xzf ruyisdk-ide-linux-x64-*.tar.gz
+./ruyisdk-ide-linux-x64-*/ruyisdk-ide
+```
+
+## RuyiSDK 主页与 ruyi 包管理器
+
+首次启动时，RuyiSDK 主页会自动打开。Linux 版内置 `ruyi` 包管理器，识别成功后，状态栏会显示 Ruyi 版本。选择 **终端 → 新建终端**，运行 `ruyi --version` 确认当前终端也能找到它。
+
+如果状态栏显示 **开发板：打开文件夹...**，说明还没有打开项目。打开受信任的项目文件夹后，点击状态栏的 **选择开发板** 即可选择板型。每个工作区会记住自己的选择。点击板名可以切换开发板，也可以选择 **清除开发板选择**，禁用该工作区中与开发板相关的扩展。

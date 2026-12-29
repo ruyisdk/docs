@@ -1,0 +1,9 @@
+{
+  "label": "RuyiSDK IDE",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "slug": "/category/VSCodium-IDE/",
+    "description": "使用基于 VSCodium 的 RuyiSDK IDE 交叉编译程序，并在 RISC-V 开发板上运行和调试。"
+  }
+}

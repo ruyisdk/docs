@@ -45,10 +45,9 @@ RuyiSDK 分为以下三个部分：
 8. GUI（TODO）
 ```
 
-### [Ruyi IDE](/docs/category/ruyisdk-ide)
+### [RuyiSDK IDE](/docs/category/VSCodium-IDE/)
 
-该 IDE 是一个为 RISC-V 架构设计的开发工具箱，开发者可以轻松的通过 ruyi 包管理器获取，可以对于实际的开发场景对于代码的编写以及调试。
-使用包管理器开发者可以获取该工具箱中的编译工具链、调试工具和模拟器，开发者可以使用模拟器或者在 RISC-V 开发板上对自身的程序进行编写以及调试。
+RuyiSDK IDE 是基于 VSCodium 的 RISC-V 集成开发环境。你可以在 IDE 中使用 Ruyi 管理工具链，在电脑上交叉编译程序，再将程序部署到 RISC-V 开发板上运行和调试。
 
 ### [Community](/about)
 

@@ -1,0 +1,58 @@
+---
+sidebar_position: 4
+---
+
+# C/C++ 代码补全与跳转
+
+在 `core_main.c` 中，`core_bench_list` 调用了两次。它在哪里定义？哪些文件引用了它？本节沿用[交叉编译 CoreMark](/docs/VSCodium-IDE/build) 的工作区，在 Ubuntu 电脑上完成，不需要连接开发板。
+
+## 安装 Bear 和 clangd
+
+IDE 已内置 clangd 扩展，默认全局启用，无需选择开发板。扩展负责连接语言服务器。请在 **Ubuntu 电脑**上安装 `clangd` 可执行文件和记录编译命令的工具 Bear：
+
+```bash
+sudo apt install bear clangd
+bear --version
+clangd --version
+```
+
+以下步骤在 Ubuntu 24.04、Bear 3.1.3 和 clangd 18.1.3 上验证过。
+
+## 记录编译命令
+
+在 IDE 终端中进入包含 `Makefile` 的 CoreMark 源码目录，在原来的编译命令前加上 `bear --`：
+
+```bash
+bear -- make PORT_DIR=linux64 \
+  CC="$(realpath ../venv/bin)/riscv64-ruyisdk-linux-gnu-gcc" \
+  PORT_CFLAGS="-O2 -g -static" \
+  compile
+```
+
+除了 `coremark.exe`，目录中还应出现 `compile_commands.json`。打开它，查找 `core_main.c`，确认编译器来自 `venv/bin`。clangd 通过这份编译数据库获取每个源文件的编译选项。
+
+## 让 clangd 找到 RISC-V 头文件
+
+激活 Ruyi 虚拟环境只会改变相应终端的环境。要让 clangd 查询交叉编译器的目标架构和头文件路径，在同一源码目录执行以下命令，生成当前工作区的配置：
+
+```bash
+bin=$(realpath ../venv/bin)
+printf '{"clangd.arguments":["--query-driver=%s,%s"]}\n' \
+  "$bin/riscv64-ruyisdk-linux-gnu-gcc" \
+  "$bin/riscv64-ruyisdk-linux-gnu-g++"
+```
+
+1. 按 `Ctrl+Shift+P`，搜索 **Open Workspace Settings (JSON)**，打开工作区的 `.vscode/settings.json`。
+2. 将命令输出的 JSON 合并到工作区设置中。若已有 `clangd.arguments`，保留其他参数，添加或替换 `--query-driver` 这一项。该参数允许 clangd 执行指定的编译器，请只列出可信的编译器，不要使用通配符。
+3. 打开 `core_main.c`，在命令面板中执行 **clangd: Restart language server**，等待索引完成。
+
+## 验证跳转和补全
+
+1. 在 `core_main.c` 中将光标放在第一次调用的 `core_bench_list` 上，按 `F12`，应跳转到 `core_list_join.c` 中的函数定义。
+2. 按 `Shift+F12` 查找所有引用。CoreMark 1.0.1 中应有四处：`core_main.c` 中的两次调用、`coremark.h` 中的声明和 `core_list_join.c` 中的定义。
+
+   [![引用列表中三个文件的匹配数分别为 1、2 和 1](./image/references-shared.webp)](./image/references-shared.webp)
+
+3. 回到 `core_main.c`，找到 `results[0].iterations`，将光标放在点号后，按 `Ctrl+Space` 或在命令面板中执行 **Trigger Suggest**。补全列表中应有 `iterations`。
+
+如果编译成功但编辑器仍提示找不到 `bits/wordsize.h` 或 C++ 的 `cstdio`，请检查编译数据库中的编译器路径是否与 `--query-driver` 中的路径一致。切换工具链或移动项目后，重新生成编译数据库和工作区参数。C++ 项目还需确保 Bear 记录了实际的 G++ 编译命令。

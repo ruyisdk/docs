@@ -1,0 +1,55 @@
+```json title=".vscode/tasks.json"
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}",
+    "env": { "LC_ALL": "C" }
+  },
+  "problemMatcher": {
+    "owner": "coremark-gcc",
+    "source": "GCC",
+    "fileLocation": ["relative", "${workspaceFolder}"],
+    "pattern": {
+      "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*)$",
+      "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+    }
+  },
+  "tasks": [
+    {
+      "label": "CoreMark: 构建",
+      "detail": "使用 Ruyi 交叉工具链编译 CoreMark",
+      "type": "process",
+      "command": "make",
+      "args": [
+        "PORT_DIR=linux64",
+        "CC=${workspaceFolder}/../venv/bin/riscv64-ruyisdk-linux-gnu-gcc",
+        "PORT_CFLAGS=-O2 -g -static",
+        "compile"
+      ],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "CoreMark: 部署到开发板",
+      "detail": "构建并通过 SCP 上传可执行文件到开发板",
+      "dependsOn": "CoreMark: 构建",
+      "type": "process",
+      "command": "scp",
+      "args": ["-B", "coremark.exe", "bianbu@192.0.2.10:/home/bianbu/coremark/coremark.exe"],
+      "problemMatcher": []
+    },
+    {
+      "label": "CoreMark: 在 K3 上运行",
+      "detail": "构建、部署并在 K3 上运行 CoreMark",
+      "dependsOn": "CoreMark: 部署到开发板",
+      "type": "process",
+      "command": "ssh",
+      "args": [
+        "-o", "BatchMode=yes", "bianbu@192.0.2.10",
+        "/home/bianbu/coremark/coremark.exe",
+        "0", "0", "0x66", "200000", "7", "1", "2000"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
+```
